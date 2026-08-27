@@ -1,0 +1,2 @@
+import {prisma} from './db.js';
+export async function tenant(req,res,next){ if(req.user.role==='SUPER_ADMIN') return next(); if(!req.user.schoolId) return res.status(403).json({error:'No school assigned'}); const school=await prisma.school.findUnique({where:{id:req.user.schoolId}}); if(!school) return res.status(403).json({error:'School not found'}); if(school.isBlocked) return res.status(403).json({error:'SCHOOL_BLOCKED',message:'This school has been blocked by the Super Admin.'}); req.school=school; next(); }

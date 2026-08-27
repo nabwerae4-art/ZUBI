@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: zubi-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npm run prisma:generate
+    preDeployCommand: npx prisma db push --accept-data-loss
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: zubi-postgres
+    databaseName: zubi
+    user: zubi

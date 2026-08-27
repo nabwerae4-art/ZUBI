@@ -1,0 +1,1 @@
+export function gradePercentage(p){ if(p==null)return {grade:null,points:null}; if(p>=80)return {grade:'EE',points:4}; if(p>=60)return {grade:'ME',points:3}; if(p>=40)return {grade:'AE',points:2}; return {grade:'BE',points:1}; }
